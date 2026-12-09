@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Gear — Colorado Foxes Futures</title>
+  <meta name="description" content="Official Colorado Foxes Futures team gear and fan apparel — jerseys, scarves, tees and more. Shop the collection through our Royalty Sports store.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lets the CSS know JS is on (scroll-in animations only hide content when it is) -->
+  <script>document.documentElement.classList.add("js");</script>
+
+  <style>
+    :root{
+      --black:#0b0b0d; --near-black:#121216; --panel:#17171c; --panel-2:#1d1d24;
+      --white:#f6f6f4; --muted:#b7b7be; --orange:#F5A623; --orange-deep:#F39200;
+      --line:#2a2a32; --maxw:1120px; --radius:14px; --shadow:0 18px 50px rgba(0,0,0,.55);
+    }
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;background:var(--black);color:var(--white);
+      font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      line-height:1.6;-webkit-font-smoothing:antialiased;
+      background-image:
+        radial-gradient(1000px 500px at 100% -10%, rgba(243,146,0,.10), transparent 60%),
+        linear-gradient(180deg, #0e0e12, #08080a);
+      background-attachment:fixed;
+    }
+    h1,h2,h3{font-family:"Oswald",Impact,sans-serif;font-weight:600;letter-spacing:.5px;
+      line-height:1.05;text-transform:uppercase;margin:0;}
+    a{color:var(--orange);text-decoration:none;}
+    a:hover{text-decoration:underline;}
+    img{max-width:100%;display:block;}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:"Oswald",sans-serif;
+      text-transform:uppercase;letter-spacing:2.5px;font-size:13px;color:var(--orange);margin-bottom:14px;}
+    .eyebrow::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--orange);}
+    .lead{color:var(--muted);font-size:18px;max-width:760px;margin:14px 0 0;}
+
+    .btn{display:inline-block;cursor:pointer;font-family:"Oswald",sans-serif;text-transform:uppercase;
+      letter-spacing:1px;font-weight:600;font-size:16px;padding:14px 26px;border-radius:10px;
+      border:2px solid transparent;transition:transform .12s ease, background .15s ease;text-align:center;}
+    .btn-primary{background:linear-gradient(180deg,var(--orange),var(--orange-deep));color:#1a1206;
+      box-shadow:0 10px 24px rgba(243,146,0,.28);}
+    .btn-primary:hover{transform:translateY(-2px);text-decoration:none;}
+    .btn-ghost{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.3);}
+    .btn-ghost:hover{background:rgba(255,255,255,.06);text-decoration:none;}
+
+    section{padding:96px 0;}
+    section h2{font-size:clamp(28px,5vw,46px);}
+
+    /* Scroll-in reveal */
+    .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease;}
+    .js .reveal.in{opacity:1;transform:none;}
+    @media (prefers-reduced-motion:reduce){
+      .js .reveal{opacity:1;transform:none;transition:none;}
+      html{scroll-behavior:auto;}
+    }
+
+    /* ============================================================
+       NAV
+       ============================================================ */
+    header.nav{position:sticky;top:0;z-index:100;background:rgba(11,11,13,.86);
+      backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px;}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0;flex-shrink:0;}
+    .brand img{height:42px;width:42px;object-fit:contain;flex-shrink:0;}
+    .brand .wordmark{font-family:"Oswald",sans-serif;text-transform:uppercase;font-weight:700;
+      letter-spacing:1px;font-size:18px;color:var(--white);white-space:nowrap;}
+    .brand .wordmark span{color:var(--orange);}
+    nav.links{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;}
+    nav.links a{color:var(--white);font-family:"Oswald",sans-serif;text-transform:uppercase;
+      letter-spacing:.5px;font-size:14.5px;padding:8px 11px;border-radius:8px;white-space:nowrap;}
+    nav.links a:hover{color:var(--orange);text-decoration:none;background:rgba(255,255,255,.04);}
+    nav.links a.active{color:var(--orange);}
+    nav.links a.nav-cta{background:linear-gradient(180deg,var(--orange),var(--orange-deep));
+      color:#1a1206;margin-left:6px;}
+    nav.links a.nav-cta:hover{color:#1a1206;}
+    .menu-btn{display:none;background:transparent;border:1px solid var(--line);color:var(--white);
+      border-radius:8px;padding:8px 12px;cursor:pointer;font-size:20px;line-height:1;}
+    @media (max-width:1024px){
+      nav.links{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;
+        gap:0;background:var(--near-black);border-bottom:1px solid var(--line);
+        padding:8px 12px 16px;display:none;}
+      nav.links.open{display:flex;}
+      nav.links a{padding:14px 10px;border-bottom:1px solid var(--line);border-radius:0;font-size:16px;letter-spacing:1px;}
+      nav.links a.nav-cta{margin:10px 0 0;text-align:center;border-radius:8px;}
+      .menu-btn{display:inline-block;}
+    }
+
+    /* ============================================================
+       SHOP HERO
+       ============================================================ */
+    .shop-hero{position:relative;overflow:hidden;text-align:center;padding:96px 0 90px;background:var(--black);}
+    .shop-hero::before{
+      content:"";position:absolute;inset:0;pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size:56px 56px;background-position:center;
+      -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+              mask-image:radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+    }
+    .shop-hero .glow{
+      position:absolute;left:50%;top:30%;width:min(760px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);
+      background:radial-gradient(circle, rgba(245,166,35,.26) 0%, rgba(243,146,0,.08) 35%, transparent 65%);
+      pointer-events:none;animation:glow 6s ease-in-out infinite;
+    }
+    @keyframes glow{0%,100%{opacity:.75;}50%{opacity:1;}}
+    .shop-hero .wrap{position:relative;z-index:1;}
+    .shop-flag{display:inline-block;background:var(--orange-deep);color:#1a1206;
+      font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:2px;font-size:13px;
+      font-weight:700;padding:6px 14px;border-radius:6px;margin-bottom:18px;}
+    .shop-hero h1{font-size:clamp(40px,8vw,88px);text-shadow:0 6px 30px rgba(0,0,0,.45);}
+    .shop-hero h1 .accent{color:var(--orange);}
+    .shop-hero .tagline{color:rgba(246,246,244,.85);font-size:clamp(17px,2.5vw,21px);max-width:620px;margin:18px auto 30px;}
+    .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+    @media (prefers-reduced-motion:reduce){.shop-hero .glow{animation:none;}}
+
+    /* ============================================================
+       GEAR GRID
+       ============================================================ */
+    .gear-head{text-align:center;max-width:680px;margin:0 auto 48px;}
+    .gear-head .lead{margin-left:auto;margin-right:auto;}
+    .gear-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+    @media (max-width:900px){.gear-grid{grid-template-columns:repeat(2,1fr);}}
+    @media (max-width:560px){.gear-grid{grid-template-columns:1fr;max-width:400px;margin:0 auto;}}
+
+    .gear-card{
+      position:relative;display:flex;flex-direction:column;overflow:hidden;
+      border-radius:18px;border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--panel),var(--panel-2));
+      box-shadow:0 16px 44px rgba(0,0,0,.45);
+      transition:transform .22s cubic-bezier(.2,.8,.2,1), border-color .22s ease, box-shadow .22s ease;
+    }
+    .gear-card:hover{transform:translateY(-6px);border-color:rgba(245,166,35,.45);box-shadow:0 28px 64px rgba(0,0,0,.6);}
+    /* Visual "product" tile — crest on a branded field, no photo needed */
+    .gear-art{
+      position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden;
+      background:
+        radial-gradient(360px 220px at 50% 18%, rgba(245,166,35,.22), transparent 70%),
+        linear-gradient(180deg,#141418,#0e0e12);
+      border-bottom:1px solid var(--line);
+    }
+    .gear-art::before{
+      content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size:34px 34px;background-position:center;
+      -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 40%, #000 20%, transparent 80%);
+              mask-image:radial-gradient(ellipse 80% 80% at 50% 40%, #000 20%, transparent 80%);
+    }
+    .gear-art img{position:relative;width:52%;max-height:70%;object-fit:contain;
+      filter:drop-shadow(0 14px 26px rgba(0,0,0,.5));transition:transform .3s ease;}
+    .gear-card:hover .gear-art img{transform:scale(1.05);}
+    .gear-tag{position:absolute;top:12px;left:12px;z-index:2;
+      font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:11px;font-weight:700;
+      color:#1a1206;background:linear-gradient(180deg,var(--orange),var(--orange-deep));padding:4px 11px;border-radius:999px;}
+    .gear-body{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px;}
+    .gear-body h3{font-size:21px;margin-bottom:4px;}
+    .gear-body p{color:var(--muted);font-size:14.5px;margin:0 0 16px;line-height:1.5;}
+    .gear-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;}
+    .gear-price{font-family:"Oswald",sans-serif;font-weight:700;font-size:24px;color:var(--white);}
+    .gear-price small{font-family:"Inter",sans-serif;font-weight:400;font-size:12px;color:var(--muted);margin-left:5px;}
+    .gear-foot .btn{padding:11px 18px;font-size:14px;}
+
+    .shop-note{color:var(--muted);font-size:14px;text-align:center;margin-top:34px;}
+
+    /* ============================================================
+       STORE CTA STRIP
+       ============================================================ */
+    .store-cta{position:relative;overflow:hidden;
+      background:
+        radial-gradient(640px 360px at 82% 40%, rgba(245,166,35,.22), transparent 62%),
+        linear-gradient(180deg,#111115,#0c0c10);
+      border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+    .store-cta .wrap{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;}
+    @media (max-width:760px){.store-cta .wrap{grid-template-columns:1fr;text-align:center;gap:20px;}}
+    .store-cta .crest{width:92px;height:92px;border-radius:18px;padding:12px;background:#fff;
+      box-shadow:0 14px 40px rgba(0,0,0,.5);flex:0 0 auto;}
+    @media (max-width:760px){.store-cta .crest{margin:0 auto;}}
+    .store-cta h2{font-size:clamp(26px,4vw,40px);}
+    .store-cta p{color:var(--muted);margin:8px 0 0;font-size:16px;}
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer{border-top:1px solid var(--line);padding:44px 0;text-align:center;
+      background:linear-gradient(180deg,#0e0e12,#08080a);}
+    footer .brand{justify-content:center;margin-bottom:14px;}
+    footer .copy{color:var(--muted);font-size:14px;}
+    .site-credit{color:var(--muted);font-size:13px;margin-top:14px;}
+    .site-credit a{color:var(--white);font-weight:600;}
+    .site-credit a:hover{color:var(--orange);text-decoration:none;}
+    footer .pro-line{color:var(--orange);font-size:13px;margin-top:6px;
+      font-family:"Oswald",sans-serif;letter-spacing:1px;text-transform:uppercase;}
+
+    @media (max-width:600px){
+      section{padding:64px 0;}
+      .shop-hero{padding:64px 0 60px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================== NAV ============================== -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="Colorado Foxes Futures home">
+        <img src="logo.png" alt="Colorado Foxes Futures logo">
+        <span class="wordmark">Colorado <span>Foxes</span> Futures</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      <nav class="links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="pro.html#tickets">Season Tickets</a>
+        <a href="index.html#programs">Programs</a>
+        <a href="pro.html">Pro Team</a>
+        <a href="index.html#camps">Camps</a>
+        <a href="shop.html" class="active">Shop</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="index.html#register" class="nav-cta">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================== HERO ============================== -->
+  <section class="shop-hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="shop-flag">Official Team Store</span>
+      <h1>Foxes <span class="accent">Gear</span></h1>
+      <p class="tagline">Wear the crest. Jerseys, scarves and fan apparel for the whole Foxes family — on and off the pitch.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://royaltysports.org" target="_blank" rel="noopener">Shop the Collection</a>
+        <a class="btn btn-ghost" href="#gear">Browse Gear</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== GEAR GRID ============================== -->
+  <section id="gear">
+    <div class="wrap">
+      <div class="gear-head reveal">
+        <span class="eyebrow">Shop Gear</span>
+        <h2>Represent the Foxes</h2>
+        <p class="lead">A look at what's in the locker. Tap any item to shop the full range in our secure Royalty Sports store — new drops added through the season.</p>
+      </div>
+
+      <div class="gear-grid reveal" id="gear-grid"></div>
+
+      <p class="shop-note">All gear is sold securely through our Royalty Sports store. Sizes, colors and full pricing are shown at checkout.</p>
+    </div>
+  </section>
+
+  <!-- ============================== STORE CTA STRIP ============================== -->
+  <section class="store-cta">
+    <div class="wrap">
+      <img class="crest" src="logo2.png" alt="Colorado Foxes crest">
+      <div>
+        <h2>The full collection lives in our store</h2>
+        <p>Jerseys, training wear, scarves, hats and accessories — everything Foxes, in one place.</p>
+      </div>
+      <a class="btn btn-primary" href="https://royaltysports.org" target="_blank" rel="noopener">Visit the Store</a>
+    </div>
+  </section>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer>
+    <div class="wrap">
+      <div class="brand">
+        <img src="logo.png" alt="Colorado Foxes Futures logo" style="height:38px;width:38px;object-fit:contain;">
+        <span class="wordmark">Colorado <span>Foxes</span> Futures</span>
+      </div>
+      <div class="copy">© <span id="year"></span> Colorado Foxes Futures. All rights reserved.</div>
+      <div class="pro-line">Home of our professional indoor men's team · MLIS</div>
+      <div class="site-credit">Website by <a href="https://saenz-tech.com" target="_blank" rel="noopener">SaenzTech</a></div>
+    </div>
+  </footer>
+
+  <script>
+  const $ = (id) => document.getElementById(id);
+
+  /* =====================================================================
+     SHOP ITEMS — these showcase the kind of gear in the store.
+     Every "Shop" button points to the Royalty Sports store (STORE_URL).
+     To wire a card to a specific product later, set its `url` to that
+     product page, e.g. "https://royaltysports.org/products/<handle>".
+     ===================================================================== */
+  const STORE_URL = "https://royaltysports.org";
+  const GEAR = [
+    { name: "Home Jersey",        tag: "Apparel",     price: "$65", note: "Match-day jersey in Foxes orange and black with the crest on the chest.", img: "logo2.png", url: STORE_URL },
+    { name: "Supporters Scarf",   tag: "Fan Gear",    price: "$25", note: "Knit terrace scarf to raise over your head at every home game.",         img: "logo.png",  url: STORE_URL },
+    { name: "Crest T-Shirt",      tag: "Apparel",     price: "$28", note: "Soft everyday cotton tee with the Colorado Foxes crest.",                 img: "logo2.png", url: STORE_URL },
+    { name: "Club Hoodie",        tag: "Apparel",     price: "$55", note: "Heavyweight hoodie for cold nights on the touchline.",                    img: "logo.png",  url: STORE_URL },
+    { name: "Dad Cap",            tag: "Accessories", price: "$24", note: "Adjustable cap with an embroidered fox crest.",                           img: "logo2.png", url: STORE_URL },
+    { name: "Training Tee",       tag: "Apparel",     price: "$30", note: "Breathable performance tee for players and fans alike.",                  img: "logo.png",  url: STORE_URL }
+  ];
+
+  $("gear-grid").innerHTML = GEAR.map(g => `
+    <a class="gear-card" href="${g.url}" target="_blank" rel="noopener" aria-label="Shop ${g.name}">
+      <div class="gear-art">
+        <span class="gear-tag">${g.tag}</span>
+        <img src="${g.img}" alt="${g.name}">
+      </div>
+      <div class="gear-body">
+        <h3>${g.name}</h3>
+        <p>${g.note}</p>
+        <div class="gear-foot">
+          <span class="gear-price">${g.price}<small>from</small></span>
+          <span class="btn btn-primary">Shop</span>
+        </div>
+      </div>
+    </a>
+  `).join("");
+
+  $("year").textContent = new Date().getFullYear();
+
+  /* ---- Scroll-in reveal ---- */
+  (function(){
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("in")); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    els.forEach(el => io.observe(el));
+  })();
+
+  /* ---- Mobile menu toggle ---- */
+  (function(){
+    const btn = $("menuBtn");
+    const links = $("navLinks");
+    btn.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    links.addEventListener("click", (e) => {
+      if (e.target.tagName === "A") { links.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+    });
+  })();
+  </script>
+</body>
+</html>
