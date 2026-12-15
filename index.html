@@ -860,13 +860,36 @@
             <a class="btn btn-primary" href="pro.html#tickets">Get Season Tickets</a>
             <a class="btn btn-ghost" href="#hero">Explore the Youth Club</a>
           </div>
-          <p class="tb-single">
+          <a class="tb-single-card" href="https://royaltysports.org/products/single-game-ticket" target="_blank" rel="noopener">
             <style>
-              .tb-single{margin:18px 0 0;font-size:15px;color:var(--muted);}
-              .tb-single a{color:var(--orange);font-weight:600;white-space:nowrap;}
+              .tb-single-card{display:flex;align-items:center;gap:16px;margin:22px 0 0;max-width:460px;
+                padding:16px 20px;border-radius:14px;text-decoration:none;color:inherit;
+                border:1px solid rgba(245,166,35,.4);
+                background:
+                  radial-gradient(300px 160px at 100% 0%, rgba(245,166,35,.14), transparent 70%),
+                  linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+                transition:transform .18s ease, border-color .18s ease, background .18s ease;}
+              .tb-single-card:hover{transform:translateY(-3px);border-color:var(--orange);text-decoration:none;
+                background:radial-gradient(300px 160px at 100% 0%, rgba(245,166,35,.2), transparent 70%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));}
+              .tb-single-ico{flex:0 0 auto;width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+                background:linear-gradient(180deg,var(--orange),var(--orange-deep));color:#1a1206;}
+              .tb-single-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+              .tb-single-txt{flex:1;min-width:0;}
+              .tb-single-txt b{display:block;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.5px;
+                font-size:17px;color:var(--white);line-height:1.1;}
+              .tb-single-txt span{display:block;font-size:14px;color:var(--muted);margin-top:2px;}
+              .tb-single-arrow{flex:0 0 auto;color:var(--orange);font-family:"Oswald",sans-serif;font-weight:700;font-size:20px;}
+              @media (max-width:520px){.tb-single-card{max-width:none;}}
             </style>
-            Just coming to one game? <a href="https://royaltysports.org/products/single-game-ticket" target="_blank" rel="noopener">Get single-game tickets →</a>
-          </p>
+            <span class="tb-single-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/><line x1="12" y1="7" x2="12" y2="17" stroke-dasharray="2 3"/></svg>
+            </span>
+            <span class="tb-single-txt">
+              <b>Single-Game Tickets</b>
+              <span>Just coming to one game? Grab one here.</span>
+            </span>
+            <span class="tb-single-arrow" aria-hidden="true">&rarr;</span>
+          </a>
         </div>
 
         <!-- Ticket-style season pass card -->
